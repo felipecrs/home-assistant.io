@@ -109,6 +109,31 @@ To control a cover in the more info dialog:
    - The [cover favorite positions](/dashboards/features/#cover-favorite-positions) and [cover favorite tilt positions](/dashboards/features/#cover-favorite-tilt-positions) card features use the same favorites.
    - To change the favorites, see [Changing the favorite positions of a cover](#changing-the-favorite-positions-of-a-cover).
 
+## Changing the opening direction of a cover
+
+Gates and curtains can open to the left or to the right. If the drawing in the more info dialog opens to the other side than your cover does, you can change its opening direction.
+
+By default, Home Assistant uses the direction that the integration provides. If the integration doesn't provide one, the drawing opens to the left, or to the right if your language is written from right to left.
+
+Prerequisites:
+
+- You're an administrator.
+- The cover has a unique ID.
+- The [device class](#device-class) of the cover is **Curtain** or **Gate**.
+
+To change the opening direction of a cover:
+
+1. Go to {% my entities title="**Settings** > **Devices & services** > **Entities**" %} and select the cover.
+2. In the top-right corner, select **Settings** {% icon "mdi:cog-outline" %}.
+3. Under **Opening direction**, select the side that the cover moves to when it opens, as seen from inside your home.
+   - To go back to the direction of the integration, select **Default**.
+4. Select **Update**.
+   - Result: The drawing in the more info dialog opens to the side you selected.
+
+### Opening direction in templates
+
+If the opening direction is known, the cover has the `opening_direction` attribute. It can be `up`, `down`, `left`, or `right`. The attribute holds the direction you selected. If you didn't select one, it holds the direction that the integration provides.
+
 ## Changing the favorite positions of a cover
 
 The favorites in the more info dialog let you move a cover to a position or tilt position in one step.
